@@ -15,7 +15,7 @@ export function route(cliente, tel, rua, numeroDaCasa, bairro, cidade, produto) 
         
         const mensagemCriptografada = encodeURIComponent(mensagem);
         const linkWhatsapp =
-            `https://wa.me/558196227982?text=${mensagemCriptografada}`;
+            `https://wa.me/5500900000000?text=${mensagemCriptografada}`;
         
         window.open(linkWhatsapp, "_blank");
         

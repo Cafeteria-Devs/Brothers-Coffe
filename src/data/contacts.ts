@@ -13,9 +13,9 @@ const contactData: ContactChannel[] = [
   {
     id: 2,
     title: "Telefone",
-    description: React.createElement(React.Fragment, null, "(81) 99999-9999", React.createElement("br"), "Seg a Sex • 8h às 18h"),
+    description: React.createElement(React.Fragment, null, "(00) 90000-0000", React.createElement("br"), "Seg a Sex • 8h às 18h"),
     icon: "/essenciais/fone_darkcoffee.png",
-    link: "https://criarmeulink.com.br/u/1769349921",
+    link: "tel:+5500900000000",
     alt: "Telefone",
   },
   {

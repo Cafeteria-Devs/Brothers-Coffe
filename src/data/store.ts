@@ -6,21 +6,21 @@ const storesData: Store[] = [
     name: "Brothers Coffee Candeias",
     address: "Rua Iguatemi - Candeias",
     cityState: "Jaboatão dos Guararapes / PE",
-    phoneLink: "https://criarmeulink.com.br/u/1769349921",
+    phoneLink: "tel:+5500900000000",
   },
   {
     id: 2,
     name: "Brothers Coffee Piedade",
     address: "Endereço em breve",
     cityState: "Jaboatão dos Guararapes / PE",
-    phoneLink: "https://criarmeulink.com.br/u/1769349921",
+    phoneLink: "tel:+5500900000000",
   },
   {
     id: 3,
     name: "Brothers Coffee Cajueiro Seco",
     address: "Endereço em breve",
     cityState: "Jaboatão dos Guararapes / PE",
-    phoneLink: "https://criarmeulink.com.br/u/1769349921",
+    phoneLink: "tel:+5500900000000",
   },
 ];
 

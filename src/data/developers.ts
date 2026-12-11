@@ -60,7 +60,7 @@ const developers: Developer[] = [
     role: "Java Backend Developer | Spring Framework | SQL Specialist",
     github: "https://github.com/KauaVictor-dev",
     instagram: "https://www.instagram.com/ankz.___/",
-    whatsapp: "https://api.whatsapp.com/send?phone=5581997435895",
+    whatsapp: "#",
     website: "#",
     skills: [
       { name: "Java", img: "/habilidades/kaua/java.png", alt: "Java" },
