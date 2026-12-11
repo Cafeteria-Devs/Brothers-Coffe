@@ -36,6 +36,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
+        <p>O Brothers Coffe é um projeto demonstrativo fictício, desenvolvido para fins de portfólio. Produtos, preços, endereços e informações apresentados são ilustrativos.</p>
         <p>Projeto desenvolvido inteiramente do zero. Imagens meramente ilustrativas. © 2026</p>
       </div>
     </footer>
