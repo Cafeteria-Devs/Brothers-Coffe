@@ -1,7 +1,9 @@
 # Brothers Café | 2026
-_Status do Projeto: v2.0.0 - Finalização e Deploy_
+_Status do Projeto: v2.1.0 - Projeto Demonstrativo & Portfólio_
 
-Interface moderna e responsiva desenvolvida para estudos e aprimoramento de habilidades técnicas, com foco em design e usabilidade. O projeto foi construido usando tecnologias web modernas, como **React** e **Typescript** como linguagem de programação. Para deploy foi utilizada a plataforma **Vercel**.
+> **Aviso:** O Brothers Coffee é um projeto demonstrativo fictício, desenvolvido para fins de portfólio e estudo. Produtos, preços, endereços, telefones e demais informações apresentados são meramente ilustrativos.
+
+Interface moderna e responsiva desenvolvida para estudos e aprimoramento de habilidades técnicas em desenvolvimento web, com foco em design, usabilidade e integração full-stack. O projeto foi construído usando **React**, **TypeScript** e **Vite**, com back-end em **Supabase** e deploy na **Vercel**.
 
 ## Tecnologias Utilizadas
 
@@ -21,26 +23,23 @@ Interface moderna e responsiva desenvolvida para estudos e aprimoramento de habi
 >
 >![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
-Lógica: TypeScript / JavaScript e Edge functions (Supabase).
+- **Lógica:** TypeScript / JavaScript, React Router DOM e Edge Functions (Supabase / Deno).
+- **Design:** Estética Cafeteria responsiva (Desktop, Tablet e Mobile).
 
-Design: Estética Cafeteria.
+## 🚀 Funcionalidades
 
-🚀 Funcionalidades (v2.0.0)
-
-- Responsividade: Layout adaptado para Desktop, Tablet e Mobile.
-
-- Componentização: A v2.x.x adota o ecosistema React para a construção da aplicação web SPA(Single Page Aplication) diferente da versão v1.0.0
-Supababe: A aplicação foi construida inicialmente apenas na versão client-side. Porém de acordo com as necessidades foi necessário implementar um BaaS como o Supabase.
-
-
+- **Páginas Públicas:** Início (`/`), Cardápio (`/cardapio`), Lojas (`/restaurantes`), Contato (`/contatos`), Sobre (`/sobre`) e Comprar (`/comprar`).
+- **Componentização SPA:** Construído com React e TypeScript no ecossistema Vite.
+- **Supabase (BaaS):** Autenticação de usuários, catálogo de produtos e registro de pedidos, banco PostgreSQL protegido com **Row Level Security (RLS)** e **Edge Functions** (`get-product` e `get-logs` com validação de administrador).
+- **Painel Administrativo (`/admin/dashboard`):** Rota protegida para acompanhamento de métricas, pedidos e produtos.
 
 ### 👥 Colaboradores
-Everton Barreto (_@ViniciusAnonimus007_): Refatoração de lógica, líder de desenvolvimento. Implementou React, Vite, Typescript e Supabase.
+- **Everton Barreto** (_@ViniciusAnonimus007_): Refatoração de lógica, líder de desenvolvimento. Implementou React, Vite, TypeScript e Supabase.
+- **Eduardo Matheus** (_@EduardoMatheusDev_): Arquitetura inicial e desenvolvimento da base do sistema.
 
-Eduardo Matheus (_@EduardoMatheusDev_): Arquitetura inicial e desenvolvimento da base do sistema.
-
-📈 Histórico de Versões Recentes
-
->v1.0.0 - Versão final estável, deploy pronto.
+### 📈 Histórico de Versões Recentes
+> `v1.0.0` - Versão inicial estática estável.
 >
->v2.0.0 - Refatoração de código, implementação de ecosistema React, bundle Vite, e utilização de Typescript.
+> `v2.0.0` - Refatoração para SPA com React, Vite, TypeScript e integração com Supabase.
+>
+> `v2.1.0` - Melhorias de segurança (RLS e Edge Function autenticada), página Sobre, substituição de contatos por dados fictícios e aviso de portfólio.
