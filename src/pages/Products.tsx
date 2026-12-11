@@ -1,40 +1,81 @@
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import CategoryBar from "../components/menu/CategoryBar";
+import ProductCard from "../components/menu/ProductCard";
 import { getProducts } from "../services/products";
 import { Product } from "../types/Product";
-import "../../styles/cardapio.css"
-import "../../styles/media/mobile.css"
-import "../../styles/media/tablet.css"
+import { getProductCategory, MenuCategory } from "../utils/productHelpers";
+import "../../styles/cardapio.css";
+import "../../styles/media/mobile.css";
+import "../../styles/media/tablet.css";
 
 const Products = () => {
   const [data, setData] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<MenuCategory>("Todos");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
-      const products = await getProducts();
-      setData(products);
+      try {
+        const products = await getProducts();
+        setData(Array.isArray(products) ? products : []);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchData();
   }, []);
 
+  const filteredProducts = useMemo(() => {
+    if (selectedCategory === "Todos") {
+      return data;
+    }
+    return data.filter((product) => getProductCategory(product) === selectedCategory);
+  }, [data, selectedCategory]);
+
+  const handleAddToCart = (_product: Product) => {
+    navigate("/comprar");
+  };
+
   return (
-    <main>
-      <section>
-        <h1>Cardápio</h1>
-        <div className="conteiner">
-          {data.map((product) => (
-            <div className="produto" key={product.id}>
-              <div className="card">
-                <img src={product.image_url} alt={product.name} />
-              </div>
-              <div className="nome">
-                <h2>{product.name}</h2>
-              </div>
-            </div>
-          ))}
-        </div>
+    <main className="cardapio-page">
+      <section className="cardapio-section">
+        <header className="cardapio-header">
+          <span className="cardapio-kicker">Seleção Artesanal</span>
+          <h1 className="cardapio-title">Nosso Cardápio</h1>
+          <p className="cardapio-subtitle">
+            Bebidas clássicas, receitas especiais e sobremesas preparadas para acompanhar o seu momento.
+          </p>
+        </header>
+
+        <CategoryBar
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+        />
+
+        {loading ? (
+          <div className="cardapio-status" role="status">
+            Carregando cardápio...
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="cardapio-status">
+            Nenhum produto encontrado nesta categoria no momento.
+          </div>
+        ) : (
+          <div className="cardapio-grid">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={handleAddToCart}
+              />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
 };
 
-export default Products
+export default Products;

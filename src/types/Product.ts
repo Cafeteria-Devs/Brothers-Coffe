@@ -3,6 +3,7 @@ export interface Product {
   name: string;
   description: string;
   image_url: string;
-  price?: number;
+  price?: number | string;
   stock?: number;
+  category?: string;
 }
