@@ -20,7 +20,7 @@ export function Footer() {
         <div className="footer-col">
           <h3>Explore</h3>
           <Link to="/cardapio">Cardápio</Link>
-          <Link to="/apoiadores">Clube Coffee</Link>
+          <Link to="/sobre">Sobre</Link>
         </div>
 
         <div className="footer-col">

@@ -90,7 +90,7 @@ export function Header() {
           <li><Link to="/cardapio" onClick={closeNav}>Cardápio</Link></li>
           <li><Link to="/restaurantes" onClick={closeNav}>Lojas</Link></li>
           <li><Link to="/contatos" onClick={closeNav}>Contato</Link></li>
-          <li><Link to="/apoiadores" onClick={closeNav}>Clube Coffee</Link></li>
+          <li><Link to="/sobre" onClick={closeNav}>Sobre</Link></li>
         </ul>
 
         <div className="nav-actions">

@@ -3,7 +3,7 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
-import DevTeam from './pages/DevTeam'
+import Sobre from './pages/Sobre'
 import Stores from './pages/Stores'
 import Contacts from './pages/Contact'
 import Products from './pages/Products'
@@ -18,7 +18,7 @@ function App() {
       
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/apoiadores" element={<DevTeam />} />
+        <Route path="/sobre" element={<Sobre />} />
         <Route path="/restaurantes" element={<Stores />} />
         <Route path="/contatos" element={<Contacts />} />
         <Route path="/cardapio" element={<Products />} />
