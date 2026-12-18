@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import type { User } from "@supabase/supabase-js";
 import supabase from "../config/supabase";
 import { useCart } from "../context/CartContext";
 import { getProducts } from "../services/products";
@@ -18,18 +20,38 @@ const Comprar = () => {
   const [msg, setMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [data, setData] = useState<Product[]>([]);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
   const isValidCep = (value: string) => /^\d{8}$/.test(value);
   const isValidTel = (value: string) => /^\d{10,11}$/.test(value.replace(/\s+/g, ""));
   const hasCartItems = items.length > 0;
 
   useEffect(() => {
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setAuthUser(session?.user ?? null);
+      setAuthLoading(false);
+    };
+
+    checkSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthUser(session?.user ?? null);
+      setAuthLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!authUser) return;
     const fetchData = async () => {
       const products = await getProducts();
       setData(Array.isArray(products) ? products : []);
     };
     fetchData();
-  }, []);
+  }, [authUser]);
 
   const clearForm = () => {
     setUserName("");
@@ -39,24 +61,26 @@ const Comprar = () => {
     setProduct("");
   };
 
-  const getCurrentUserEmail = (): string => {
-    const rawSession = sessionStorage.getItem("sb-ionbouabqlgoafeansqh-auth-token");
-    if (!rawSession) return "anonimo";
-    try {
-      const session = JSON.parse(rawSession);
-      return session?.user?.email ?? "anonimo";
-    } catch {
-      return "anonimo";
-    }
-  };
-
   const saveOrders = async (productIds: number[]) => {
-    const user = getCurrentUserEmail();
-    const rows = productIds.map((productId) => ({ user, product_id: productId }));
     setSubmitting(true);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const userEmail = session?.user?.email;
+
+      if (!session || !userEmail) {
+        setAuthUser(null);
+        setMsg("Você precisa estar logado para enviar um pedido.");
+        return;
+      }
+
+      const rows = productIds.map((productId) => ({
+        user: userEmail,
+        product_id: productId,
+      }));
+
       const { error } = await supabase.from("logs_pedidos").insert(rows);
       if (error) throw error;
+
       setMsg("Pedido enviado com sucesso! ☕ Obrigado por comprar conosco.");
       clearForm();
       if (hasCartItems) {
@@ -72,6 +96,11 @@ const Comprar = () => {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (!authUser) {
+      setMsg("Faça login para finalizar o pedido.");
+      return;
+    }
 
     if (!userName || !houseNumber || !cep || !tel || (!hasCartItems && !product)) {
       setMsg("Por favor, preencha todos os campos.");
@@ -105,10 +134,49 @@ const Comprar = () => {
     saveOrders([selectedProduct.id]);
   };
 
+  if (authLoading) {
+    return (
+      <main className="comprar-main">
+        <section className="box-compra">
+          <h1>Finalizar Pedido</h1>
+          <p className="auth-gate-text">Verificando sessão...</p>
+        </section>
+      </main>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <main className="comprar-main">
+        <section className="box-compra auth-gate">
+          <h1>Finalizar Pedido</h1>
+          <p className="auth-gate-text">
+            Por segurança, apenas usuários logados podem realizar pedidos.{" "}
+            {hasCartItems
+              ? "Seu carrinho continuará salvo enquanto você acessa sua conta."
+              : "Entre na sua conta ou cadastre-se para continuar."}
+          </p>
+
+          <div className="auth-gate-actions">
+            <Link to="/login" state={{ from: "/comprar" }} className="auth-gate-btn primary">
+              Fazer Login
+            </Link>
+            <Link to="/cadastro" state={{ from: "/comprar" }} className="auth-gate-btn secondary">
+              Criar Conta
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="comprar-main">
       <section className="box-compra">
         <h1>Finalizar Pedido</h1>
+        <p className="conta-ativa-info">
+          Pedido vinculado a: <strong>{authUser.email}</strong>
+        </p>
 
         {hasCartItems && (
           <div className="resumo-carrinho">

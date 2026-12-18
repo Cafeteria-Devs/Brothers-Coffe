@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import loginUser from '../services/login';
 import "../../styles/login.css"
 import "../../styles/media/mobile.css"
@@ -11,6 +11,8 @@ const LoginPage: React.FC = () => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = (location.state as { from?: string } | null)?.from || '/admin/dashboard';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +24,7 @@ const LoginPage: React.FC = () => {
       
       if (response.success) {
         setMessage(response.data?.user?.email ?? '');
-        navigate('/admin/dashboard');
+        navigate(redirectTo);
       } else {
         setMessage(response.error || 'Erro ao realizar login.');
       }

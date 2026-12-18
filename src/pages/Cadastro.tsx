@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import registerUser from '../services/signup';
 import "../../styles/login.css";
 import "../../styles/media/mobile.css";
@@ -14,6 +14,8 @@ const CadastroPage: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = (location.state as { from?: string } | null)?.from || '/cardapio';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +44,7 @@ const CadastroPage: React.FC = () => {
       setIsSuccess(true);
       if (response.data?.session) {
         setMessage('Conta criada com sucesso! Redirecionando...');
-        window.setTimeout(() => navigate('/cardapio'), 1200);
+        window.setTimeout(() => navigate(redirectTo), 1200);
       } else {
         setMessage('Conta criada! Verifique seu e-mail para confirmar o cadastro.');
       }
