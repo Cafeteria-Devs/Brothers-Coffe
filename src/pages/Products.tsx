@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import CategoryBar from "../components/menu/CategoryBar";
 import ProductCard from "../components/menu/ProductCard";
+import { useCart } from "../context/CartContext";
 import { getProducts } from "../services/products";
 import { Product } from "../types/Product";
-import { getProductCategory, MenuCategory } from "../utils/productHelpers";
+import { formatPriceBRL, getProductCategory, MenuCategory } from "../utils/productHelpers";
 import "../../styles/cardapio.css";
 import "../../styles/media/mobile.css";
 import "../../styles/media/tablet.css";
@@ -13,7 +13,7 @@ const Products = () => {
   const [data, setData] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<MenuCategory>("Todos");
-  const navigate = useNavigate();
+  const { addItem, totalItems, totalPrice, openCart } = useCart();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -33,10 +33,6 @@ const Products = () => {
     }
     return data.filter((product) => getProductCategory(product) === selectedCategory);
   }, [data, selectedCategory]);
-
-  const handleAddToCart = (_product: Product) => {
-    navigate("/comprar");
-  };
 
   return (
     <main className="cardapio-page">
@@ -68,12 +64,28 @@ const Products = () => {
               <ProductCard
                 key={product.id}
                 product={product}
-                onAddToCart={handleAddToCart}
+                onAddToCart={addItem}
               />
             ))}
           </div>
         )}
       </section>
+
+      {totalItems > 0 && (
+        <div className="cardapio-cart-bar" role="status" aria-live="polite">
+          <span className="cardapio-cart-bar-info">
+            <strong>{totalItems}</strong> {totalItems === 1 ? "item" : "itens"} •{" "}
+            <strong>{formatPriceBRL(totalPrice)}</strong>
+          </span>
+          <button
+            type="button"
+            className="cardapio-cart-bar-btn"
+            onClick={openCart}
+          >
+            Ver Carrinho
+          </button>
+        </div>
+      )}
     </main>
   );
 };

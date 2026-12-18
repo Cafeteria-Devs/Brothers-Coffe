@@ -252,6 +252,10 @@
     transform: translateY(0);
 }
 
+.menu-card-btn.added {
+    background-color: #2f6f44;
+}
+
 .menu-card-btn-icon {
     font-size: 1rem;
     line-height: 1;

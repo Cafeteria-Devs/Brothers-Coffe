@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Product } from "../../types/Product";
 import { formatPriceBRL, getProductCategory } from "../../utils/productHelpers";
 
@@ -7,8 +8,15 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
+  const [justAdded, setJustAdded] = useState(false);
   const category = getProductCategory(product);
   const formattedPrice = formatPriceBRL(product.price);
+
+  const handleClick = () => {
+    onAddToCart(product);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1200);
+  };
 
   return (
     <article className="menu-card">
@@ -37,12 +45,14 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
 
           <button
             type="button"
-            className="menu-card-btn"
-            onClick={() => onAddToCart(product)}
+            className={`menu-card-btn ${justAdded ? "added" : ""}`}
+            onClick={handleClick}
             aria-label={`Adicionar ${product.name} ao carrinho`}
           >
-            <span className="menu-card-btn-icon" aria-hidden="true">+</span>
-            <span>Adicionar</span>
+            <span className="menu-card-btn-icon" aria-hidden="true">
+              {justAdded ? "✓" : "+"}
+            </span>
+            <span>{justAdded ? "Adicionado" : "Adicionar"}</span>
           </button>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
+import { useCart } from '../context/CartContext';
 import '../../styles/elements/header.css';
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userModalOpen, setUserModalOpen] = useState(false);
+  const { totalItems, openCart } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -97,9 +99,18 @@ export function Header() {
           <Link to="/perfil" id="desktop-user-link" className="desktop-user-link" title="Meu Perfil" onClick={(e) => { e.preventDefault(); openUserModal(e); }}>
             <img src="/essenciais/user-icon.png" alt="Perfil" />
           </Link>
-          <Link to="/comprar" className="nav-carrinho">
+          <button
+            type="button"
+            className="nav-carrinho nav-carrinho-btn"
+            onClick={openCart}
+            aria-label={`Abrir carrinho (${totalItems} itens)`}
+            title="Abrir carrinho"
+          >
             <img src="/essenciais/carrinho.png" alt="Carrinho" />
-          </Link>
+            {totalItems > 0 && (
+              <span className="cart-badge-count">{totalItems}</span>
+            )}
+          </button>
         </div>
       </nav>
 
