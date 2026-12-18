@@ -127,19 +127,57 @@ export function Header() {
           }}
         >
           <div className="desktop-user-modal-content">
-            <button id="desktop-user-modal-close" className="desktop-user-modal-close" aria-label="Fechar" onClick={closeUserModal}>
+            <button
+              id="desktop-user-modal-close"
+              className="desktop-user-modal-close"
+              aria-label="Fechar"
+              onClick={closeUserModal}
+            >
               ×
             </button>
-            <h3 id="desktop-user-modal-title">Minha Conta</h3>
-            <a href="/login" className="desktop-user-modal-btn" onClick={(e) => { e.preventDefault(); closeUserModal(); navigate('/login'); }}>
-              Login
-            </a>
-            <a href="/cadastro" className="desktop-user-modal-btn" onClick={(e) => { e.preventDefault(); closeUserModal(); navigate('/cadastro'); }}>
-              Criar Conta
-            </a>
-            <button id="desktop-user-logout" className="desktop-user-modal-btn" onClick={handleLogout}>
-              Sair
-            </button>
+
+            <div className="desktop-user-modal-header">
+              <div className="desktop-user-modal-avatar">
+                <img src="/essenciais/user-icon.png" alt="Conta" />
+              </div>
+              <h3 id="desktop-user-modal-title">Minha Conta</h3>
+              <p className="desktop-user-modal-subtitle">
+                Entre ou crie sua conta para acompanhar seus pedidos.
+              </p>
+            </div>
+
+            <div className="desktop-user-modal-actions">
+              <a
+                href="/login"
+                className="desktop-user-modal-btn primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeUserModal();
+                  navigate('/login');
+                }}
+              >
+                Login
+              </a>
+              <a
+                href="/cadastro"
+                className="desktop-user-modal-btn secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeUserModal();
+                  navigate('/cadastro');
+                }}
+              >
+                Criar Conta
+              </a>
+              <div className="desktop-user-modal-divider" />
+              <button
+                id="desktop-user-logout"
+                className="desktop-user-modal-btn logout"
+                onClick={handleLogout}
+              >
+                Sair
+              </button>
+            </div>
           </div>
         </div>
       )}

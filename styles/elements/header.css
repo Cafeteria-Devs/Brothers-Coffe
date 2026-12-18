@@ -66,3 +66,199 @@ nav {
 .user-profile-menu, .menu-divider {
     display: none;
 }
+
+/* --- DESKTOP USER MODAL --- */
+.desktop-user-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.desktop-user-link img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.desktop-user-link:hover img {
+    transform: scale(1.08);
+}
+
+@media (max-width: 1024px) {
+    .desktop-user-link {
+        display: none;
+    }
+}
+
+.desktop-user-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 10, 5, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.desktop-user-modal.active {
+    display: flex;
+    animation: modalFadeIn 0.2s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.desktop-user-modal-content {
+    position: relative;
+    background: #fbf8f3;
+    color: var(--darkcoffe);
+    max-width: 360px;
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid rgba(40, 22, 12, 0.12);
+    padding: 28px 24px 24px;
+    box-shadow: 0 20px 48px rgba(20, 10, 5, 0.28);
+    animation: modalPopIn 0.22s ease;
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.desktop-user-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(40, 22, 12, 0.14);
+    background: #ffffff;
+    color: var(--darkcoffe);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.desktop-user-modal-close:hover {
+    background-color: var(--darkcoffe);
+    color: #ffffff;
+}
+
+.desktop-user-modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.desktop-user-modal-avatar {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 12px;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ligthcoffe), var(--mediumcoffe));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.desktop-user-modal-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffffff;
+}
+
+.desktop-user-modal-header h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    color: var(--darkcoffe);
+    margin: 0 0 6px;
+}
+
+.desktop-user-modal-subtitle {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #6b5344;
+    margin: 0;
+}
+
+.desktop-user-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.desktop-user-modal-btn {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.desktop-user-modal-btn:active {
+    transform: scale(0.98);
+}
+
+.desktop-user-modal-btn.primary {
+    background-color: var(--darkcoffe);
+    border: 1px solid var(--darkcoffe);
+    color: #ffffff;
+}
+
+.desktop-user-modal-btn.primary:hover {
+    background-color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.desktop-user-modal-btn.secondary {
+    background-color: #ffffff;
+    border: 1px solid rgba(40, 22, 12, 0.22);
+    color: var(--darkcoffe);
+}
+
+.desktop-user-modal-btn.secondary:hover {
+    background-color: #efe6da;
+    border-color: var(--mediumcoffe);
+}
+
+.desktop-user-modal-divider {
+    height: 1px;
+    background-color: rgba(40, 22, 12, 0.1);
+    margin: 2px 0;
+}
+
+.desktop-user-modal-btn.logout {
+    background-color: transparent;
+    border: 1px solid rgba(180, 56, 46, 0.28);
+    color: #a63228;
+    font-weight: 600;
+}
+
+.desktop-user-modal-btn.logout:hover {
+    background-color: rgba(180, 56, 46, 0.08);
+    border-color: #a63228;
+}
