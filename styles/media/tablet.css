@@ -150,29 +150,6 @@
         background-color: var(--branco);
     }
 
-    .footer {
-        padding: 40px 20px;
-    }
-
-    .footer-container {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .footer-col:nth-child(2),
-    .footer-col:nth-child(3) {
-        display: none;
-    }
-
-    .footer-logo {
-        width: 120px;
-    }
-
-    .footer-bottom {
-        font-size: 0.7rem;
-    }
-
     #img, #img2 {
         height: 70vh;
         background-size: cover;
@@ -205,13 +182,5 @@
     .nav-actions img {
         width: 30px;
         height: auto;
-    }
-
-    .footer-logo {
-        width: 120px;
-    }
-
-    .social-icons img {
-        width: 35px;
     }
 }
