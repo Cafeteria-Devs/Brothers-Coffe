@@ -80,6 +80,7 @@ export function Header() {
               <span className="user-name">Convidado</span>
               <div className="user-auth-btns">
                 <Link to="/login" className="btn-login" onClick={closeNav}>Login</Link>
+                <Link to="/cadastro" className="btn-login" onClick={closeNav}>Criar conta</Link>
                 <button className="btn-logout" style={{ background: 'none', border: 'none', cursor: 'pointer' }} onClick={handleLogout}>
                   Sair
                 </button>
@@ -132,6 +133,9 @@ export function Header() {
             <h3 id="desktop-user-modal-title">Minha Conta</h3>
             <a href="/login" className="desktop-user-modal-btn" onClick={(e) => { e.preventDefault(); closeUserModal(); navigate('/login'); }}>
               Login
+            </a>
+            <a href="/cadastro" className="desktop-user-modal-btn" onClick={(e) => { e.preventDefault(); closeUserModal(); navigate('/cadastro'); }}>
+              Criar Conta
             </a>
             <button id="desktop-user-logout" className="desktop-user-modal-btn" onClick={handleLogout}>
               Sair

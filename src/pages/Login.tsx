@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import loginUser from '../services/login';
 import "../../styles/login.css"
 import "../../styles/media/mobile.css"
@@ -74,6 +74,10 @@ const LoginPage: React.FC = () => {
             {message}
           </p>
         )}
+
+          <p className="auth-switch">
+            Não tem conta? <Link to="/cadastro">Criar conta</Link>
+          </p>
         </form>      
         
       </div>

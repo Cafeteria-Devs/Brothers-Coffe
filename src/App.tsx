@@ -11,6 +11,7 @@ import Contacts from './pages/Contact'
 import Products from './pages/Products'
 import Comprar from './pages/Comprar'
 import LoginPage from './pages/Login'
+import CadastroPage from './pages/Cadastro'
 import Dashboard from './pages/Dashboard'
 import NotFoundPage from './pages/NotFound'
 function App() {
@@ -28,6 +29,7 @@ function App() {
           <Route path="/cardapio" element={<Products />} />
           <Route path="/comprar" element={<Comprar />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/cadastro" element={<CadastroPage />} />
           <Route path="/admin/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
