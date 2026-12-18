@@ -1,20 +1,35 @@
 import { useEffect, useState } from "react";
 import supabase from "../config/supabase";
+import { useCart } from "../context/CartContext";
 import { getProducts } from "../services/products";
 import { Product } from "../types/Product";
+import { formatPriceBRL } from "../utils/productHelpers";
 import "../../styles/compras.css";
 import "../../styles/media/mobile.css";
 import "../../styles/media/tablet.css";
 
 const Comprar = () => {
+  const { items, totalPrice, clearCart, openCart } = useCart();
   const [userName, setUserName] = useState("");
   const [houseNumber, setHouseNumber] = useState("");
   const [cep, setCep] = useState("");
   const [tel, setTel] = useState("");
   const [product, setProduct] = useState("");
   const [msg, setMsg] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [data, setData] = useState<Product[]>([]);
+
   const isValidCep = (value: string) => /^\d{8}$/.test(value);
   const isValidTel = (value: string) => /^\d{10,11}$/.test(value.replace(/\s+/g, ""));
+  const hasCartItems = items.length > 0;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const products = await getProducts();
+      setData(Array.isArray(products) ? products : []);
+    };
+    fetchData();
+  }, []);
 
   const clearForm = () => {
     setUserName("");
@@ -24,10 +39,41 @@ const Comprar = () => {
     setProduct("");
   };
 
+  const getCurrentUserEmail = (): string => {
+    const rawSession = sessionStorage.getItem("sb-ionbouabqlgoafeansqh-auth-token");
+    if (!rawSession) return "anonimo";
+    try {
+      const session = JSON.parse(rawSession);
+      return session?.user?.email ?? "anonimo";
+    } catch {
+      return "anonimo";
+    }
+  };
+
+  const saveOrders = async (productIds: number[]) => {
+    const user = getCurrentUserEmail();
+    const rows = productIds.map((productId) => ({ user, product_id: productId }));
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("logs_pedidos").insert(rows);
+      if (error) throw error;
+      setMsg("Pedido enviado com sucesso! ☕ Obrigado por comprar conosco.");
+      clearForm();
+      if (hasCartItems) {
+        clearCart();
+      }
+    } catch (err) {
+      console.error("Erro ao salvar pedido:", err);
+      setMsg("Erro ao enviar pedido. Tente novamente.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!userName || !houseNumber || !cep || !tel || !product) {
+    if (!userName || !houseNumber || !cep || !tel || (!hasCartItems && !product)) {
       setMsg("Por favor, preencha todos os campos.");
       return;
     }
@@ -42,57 +88,55 @@ const Comprar = () => {
       return;
     }
 
-    // Encontrar o produto selecionado
-    const selectedProduct = data.find(p => p.name === product);
+    if (hasCartItems) {
+      const productIds = items.flatMap((item) =>
+        Array.from({ length: item.quantity }, () => item.product.id)
+      );
+      saveOrders(productIds);
+      return;
+    }
+
+    const selectedProduct = data.find((p) => p.name === product);
     if (!selectedProduct) {
       setMsg("Produto inválido.");
       return;
     }
 
-    setMsg("Pedido enviado com sucesso! ☕ Obrigado por comprar conosco.");
-    clearForm();
-
-    // Salvar o pedido
-    saveOrder(selectedProduct.id);
+    saveOrders([selectedProduct.id]);
   };
-
-  const saveOrder = async (productId: number) => {
-    const rawSession = sessionStorage.getItem('sb-ionbouabqlgoafeansqh-auth-token');
-    let session = null;
-    if (rawSession) {
-      try {
-        session = JSON.parse(rawSession);
-      } catch {
-        session = null;
-      }
-    }
-    const user = session?.user?.email ?? "anonimo";
-    try {
-      const { data, error } = await supabase
-        .from('logs_pedidos')
-        .insert({ user: user, product_id: productId });
-      if (error) throw error;
-      console.log("Pedido salvo:", data);
-    } catch (err) {
-      console.error("Erro ao salvar pedido:", err);
-      setMsg("Erro ao enviar pedido. Tente novamente.");
-    }
-  };
-
-    const [data, setData] = useState<Product[]>([]);
-
-    useEffect(() => {
-      const fetchData = async () => {
-        const products = await getProducts();
-        setData(products);
-      };
-      fetchData();
-    }, []);
 
   return (
     <main className="comprar-main">
       <section className="box-compra">
         <h1>Finalizar Pedido</h1>
+
+        {hasCartItems && (
+          <div className="resumo-carrinho">
+            <div className="resumo-carrinho-header">
+              <h2>Itens do Carrinho</h2>
+              <button type="button" className="resumo-editar-btn" onClick={openCart}>
+                Editar
+              </button>
+            </div>
+            <ul className="resumo-lista">
+              {items.map(({ product: itemProduct, quantity }) => (
+                <li key={itemProduct.id}>
+                  <span>
+                    {quantity}x {itemProduct.name}
+                  </span>
+                  <strong>
+                    {formatPriceBRL((Number(itemProduct.price) || 0) * quantity)}
+                  </strong>
+                </li>
+              ))}
+            </ul>
+            <div className="resumo-total">
+              <span>Total</span>
+              <strong>{formatPriceBRL(totalPrice)}</strong>
+            </div>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit}>
           <div className="campo">
             <label htmlFor="userName">Nome</label>
@@ -140,28 +184,28 @@ const Comprar = () => {
             />
           </div>
 
-          <div className="campo">
-            <label htmlFor="product">Escolha seu Café</label>
-            <select
-              id="product"
-              value={product}
-              onChange={(e) => setProduct(e.target.value)}
-            >
-              <option value="" disabled>
-                Selecione um produto
-              </option>
-              {
-                data.map((prod) => (
+          {!hasCartItems && (
+            <div className="campo">
+              <label htmlFor="product">Escolha seu Café</label>
+              <select
+                id="product"
+                value={product}
+                onChange={(e) => setProduct(e.target.value)}
+              >
+                <option value="" disabled>
+                  Selecione um produto
+                </option>
+                {data.map((prod) => (
                   <option key={prod.id} value={prod.name}>
                     {prod.name}
                   </option>
-                ))
-              }
-            </select>
-          </div>
+                ))}
+              </select>
+            </div>
+          )}
 
-          <button id="send" type="submit">
-            Enviar Pedido
+          <button id="send" type="submit" disabled={submitting}>
+            {submitting ? "Enviando..." : "Enviar Pedido"}
           </button>
           <p id="msg">{msg}</p>
         </form>
