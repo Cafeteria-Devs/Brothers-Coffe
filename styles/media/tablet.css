@@ -150,28 +150,48 @@
         background-color: var(--branco);
     }
 
-    #img, #img2 {
-        height: 70vh;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    .dark-showcase-section {
+        min-height: calc(100vh - 80px);
+        padding: 72px 24px;
+    }
+
+    .hero-media {
+        width: 100%;
+    }
+
+    .hero-media-img {
+        filter: brightness(0.45) contrast(1.04);
+    }
+
+    .hero-media::after {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(26, 18, 11, 0.92) 0%,
+                rgba(26, 18, 11, 0.75) 55%,
+                rgba(26, 18, 11, 0.55) 100%
+            ),
+            linear-gradient(
+                180deg,
+                var(--espresso-bg) 0%,
+                transparent 16%,
+                transparent 84%,
+                var(--espresso-bg) 100%
+            );
     }
 
     .text-content {
-        width: 100%;
-        padding: 0 20px;
+        max-width: 100%;
     }
 
     .text-content h1 {
-        font-size: 2rem;
-        line-height: 1.2;
+        font-size: 2.35rem;
+        line-height: 1.15;
     }
 
     .text-content p {
         font-size: 1rem;
+        margin-bottom: 28px;
     }
 
     .nav-logo img {

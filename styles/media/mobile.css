@@ -1,5 +1,16 @@
 @media (max-width: 480px) {
+    .dark-showcase-section {
+        min-height: 68vh;
+        padding: 56px 20px;
+    }
+
     .text-content h1 {
-        font-size: 1.8rem;
+        font-size: 2rem;
+    }
+
+    #pp,
+    .btn-hero-solid {
+        padding: 13px 24px;
+        font-size: 0.95rem;
     }
 }
