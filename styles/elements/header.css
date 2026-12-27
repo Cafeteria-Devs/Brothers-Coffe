@@ -72,9 +72,27 @@ nav {
 
 /* --- DESKTOP USER MODAL --- */
 .desktop-user-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+.user-online-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #2f855a;
+    border: 2px solid var(--branco);
+}
+
+.user-email-sub {
+    font-size: 0.82rem;
+    color: rgba(219, 207, 193, 0.78);
+    word-break: break-all;
 }
 
 .desktop-user-link img {
