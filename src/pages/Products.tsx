@@ -38,7 +38,6 @@ const Products = () => {
     <main className="cardapio-page">
       <section className="cardapio-section">
         <header className="cardapio-header">
-          <span className="cardapio-kicker">Seleção Artesanal</span>
           <h1 className="cardapio-title">Nosso Cardápio</h1>
           <p className="cardapio-subtitle">
             Bebidas clássicas, receitas especiais e sobremesas preparadas para acompanhar o seu momento.
