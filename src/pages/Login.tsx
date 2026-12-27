@@ -38,7 +38,7 @@ const LoginPage: React.FC = () => {
   return (
     <main className="login-page">
       <div className="login-payload">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} method="post">
           <h2>LOGIN</h2>
           
           <div className="field">
@@ -47,6 +47,7 @@ const LoginPage: React.FC = () => {
               type="email" 
               name="email" 
               id="email" 
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={loading}
@@ -60,6 +61,7 @@ const LoginPage: React.FC = () => {
               type="password" 
               name="pass" 
               id="pass" 
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}

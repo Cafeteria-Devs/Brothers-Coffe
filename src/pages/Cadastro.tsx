@@ -58,7 +58,7 @@ const CadastroPage: React.FC = () => {
   return (
     <main className="login-page">
       <div className="login-payload">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} method="post">
           <h2>CRIAR CONTA</h2>
 
           <div className="field">
@@ -67,6 +67,7 @@ const CadastroPage: React.FC = () => {
               type="text"
               name="name"
               id="name"
+              autoComplete="name"
               placeholder="Seu nome"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -81,6 +82,7 @@ const CadastroPage: React.FC = () => {
               type="email"
               name="email"
               id="email"
+              autoComplete="email"
               placeholder="seu@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -95,6 +97,7 @@ const CadastroPage: React.FC = () => {
               type="password"
               name="pass"
               id="pass"
+              autoComplete="new-password"
               placeholder="Mínimo de 6 caracteres"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -110,6 +113,7 @@ const CadastroPage: React.FC = () => {
               type="password"
               name="confirmPass"
               id="confirmPass"
+              autoComplete="new-password"
               placeholder="Repita a senha"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
