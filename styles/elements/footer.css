@@ -83,20 +83,18 @@
     }
 
     .footer-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .footer-col.logo-col {
-        grid-column: 1 / -1;
         max-width: 100%;
         align-items: center;
         text-align: center;
     }
 
     .footer-col:not(.logo-col) {
-        align-items: center;
-        text-align: center;
+        display: none;
     }
 
     .footer-logo {
