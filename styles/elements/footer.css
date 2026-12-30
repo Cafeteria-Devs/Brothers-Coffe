@@ -2,14 +2,14 @@
 .footer {
     background-color: var(--darkcoffe);
     color: var(--branco);
-    padding: 56px 32px 24px;
+    padding: 32px 32px 18px;
 }
 
 .footer-container {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     align-items: start;
-    gap: 48px;
+    gap: 36px;
     max-width: 1120px;
     margin: 0 auto;
 }
@@ -18,30 +18,23 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
 }
 
 .footer-col.logo-col {
     max-width: 320px;
 }
 
-.footer-logo {
-    width: 140px;
-    height: auto;
-    margin-bottom: 4px;
-    display: block;
-}
-
 .footer-tagline {
     color: rgba(219, 207, 193, 0.9);
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 0.92rem;
+    line-height: 1.5;
     margin: 0;
 }
 
 .footer-col h3 {
-    font-size: 1.1rem;
-    margin: 0 0 6px;
+    font-size: 1.05rem;
+    margin: 0 0 4px;
     color: var(--ligthcoffe);
     letter-spacing: 0.02em;
 }
@@ -49,8 +42,8 @@
 .footer-col a {
     text-decoration: none;
     color: var(--branco);
-    font-size: 0.95rem;
-    line-height: 1.4;
+    font-size: 0.92rem;
+    line-height: 1.35;
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -61,15 +54,12 @@
 
 .footer-bottom {
     max-width: 1120px;
-    margin: 36px auto 0;
-    padding-top: 20px;
+    margin: 22px auto 0;
+    padding-top: 14px;
     border-top: 1px solid rgba(219, 207, 193, 0.2);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     text-align: center;
-    font-size: 0.84rem;
-    line-height: 1.5;
+    font-size: 0.82rem;
+    line-height: 1.45;
     color: rgba(219, 207, 193, 0.85);
 }
 
@@ -79,12 +69,12 @@
 
 @media (max-width: 850px) {
     .footer {
-        padding: 40px 20px 20px;
+        padding: 22px 16px 14px;
     }
 
     .footer-container {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 12px;
     }
 
     .footer-col.logo-col {
@@ -97,12 +87,9 @@
         display: none;
     }
 
-    .footer-logo {
-        width: 120px;
-    }
-
     .footer-bottom {
-        font-size: 0.78rem;
-        margin-top: 28px;
+        font-size: 0.76rem;
+        margin-top: 14px;
+        padding-top: 12px;
     }
 }

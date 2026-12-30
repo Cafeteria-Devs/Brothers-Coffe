@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-col logo-col">
-          <img src="/essenciais/logo-sem-fundo.png" alt="Brothers Coffee" className="footer-logo" />
+          <h3>Brothers Coffee</h3>
           <p className="footer-tagline">
             Entre em contato para o desenvolvimento de projetos.
           </p>
@@ -27,10 +27,6 @@ export function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>
-          O Brothers Coffe é um projeto demonstrativo fictício, desenvolvido para fins de portfólio.
-          Produtos, preços, endereços e informações apresentados são ilustrativos.
-        </p>
         <p>Projeto desenvolvido inteiramente do zero. Imagens meramente ilustrativas. © 2026</p>
       </div>
     </footer>
